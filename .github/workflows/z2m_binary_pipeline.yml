@@ -2,7 +2,7 @@ name: Z2M Binary Bundle v10 CI/CD Pipeline
 
 on:
   schedule:
-    # Daily check for a newly published zigbee-herdsman-converters version.
+    # Daily check; build only when upstream converters changed.
     - cron: "17 2 * * *"
   push:
     branches: [ main, master ]
@@ -48,7 +48,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check upstream version
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          LOCKED=$(python3 -c "import json; print(json.load(open('package.json'))['dependencies']['zigbee-herdsman-converters'])")
+          LATEST=$(npm view zigbee-herdsman-converters version)
+          echo "locked=${LOCKED} latest=${LATEST}"
+          if [[ "${{ github.event_name }}" == "schedule" && "${LOCKED}" == "${LATEST}" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream unchanged (${LATEST}); skipping build."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Node.js 22
+        if: steps.upstream.outputs.changed == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -60,6 +76,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
+        if: steps.upstream.outputs.changed == 'true'
         id: deps
         shell: bash
         run: |
@@ -76,6 +93,7 @@ jobs:
           echo "Locked zigbee-herdsman-converters version: ${ZHC_VER}"
 
       - name: Build and fully validate candidate
+        if: steps.upstream.outputs.changed == 'true'
         id: candidate
         shell: bash
         run: |
@@ -101,7 +119,7 @@ jobs:
           echo "Candidate bundle changed: ${BUNDLE_CHANGED} (${CANDIDATE_SHA})"
 
       - name: Upload verified candidate
-        if: steps.candidate.outputs.bundle_changed == 'true'
+        if: steps.upstream.outputs.changed == 'true' && steps.candidate.outputs.bundle_changed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: z2m-candidate-${{ steps.deps.outputs.zhc_version }}
