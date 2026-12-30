@@ -18,6 +18,6 @@
   },
   "license": "MIT",
   "dependencies": {
-    "zigbee-herdsman-converters": "26.147.0"
+    "zigbee-herdsman-converters": "26.148.0"
   }
 }
