@@ -2,7 +2,7 @@
   "ambiguous_model_count": 139,
   "bundle": "z2m_bundle.bin",
   "bundle_version": "10.0.0",
-  "bytes": 2290859,
+  "bytes": 2295895,
   "capability_summary": {
     "declarative_inbound": true,
     "declarative_outbound": true,
@@ -10,17 +10,17 @@
     "runtime": "esp32-declarative-ir",
     "white_label_resolution": true
   },
-  "device_count": 4823,
+  "device_count": 4834,
   "duplicate_fingerprint_count": 23,
-  "fingerprint_constraint_count": 2945,
+  "fingerprint_constraint_count": 2952,
   "fingerprint_hash_collision_count": 0,
-  "fingerprint_index_count": 2945,
+  "fingerprint_index_count": 2952,
   "format": "z2m-binary-bundle-v10",
   "index_entry_size": 32,
   "ir_version": 10,
   "min_firmware": "v10.0.0",
   "model_hash_collision_count": 0,
-  "model_index_count": 6386,
+  "model_index_count": 6398,
   "search_algorithm": "binary_search_fnv1a_32",
-  "sha256": "4579288d90e3808b4a1ba39875c8b2522c919296287c7163b800b94d0f77952c"
+  "sha256": "f2f27b666f62cffa2611eaa7d02828f83855b31406decc726a9406ec095afa28"
 }
